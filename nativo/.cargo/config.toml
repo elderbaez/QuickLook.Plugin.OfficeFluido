@@ -1,0 +1,9 @@
+# Por lo mismo que windows-link: el generador de Windows por advapi32 no necesita raw-dylib.
+# stacker (lo usa office2pdf) necesita un ensamblador, que el Rust GNU no trae.
+[env]
+CC_x86_64_pc_windows_gnu = "D:\\Rust\\mingw\\mingw64\\bin\\gcc.exe"
+AR_x86_64_pc_windows_gnu = "D:\\Rust\\mingw\\mingw64\\bin\\ar.exe"
+
+[build]
+# shell32 y ole32: con el windows-link local nadie más las pide (las usa dirs-sys).
+rustflags = ['--cfg', 'getrandom_backend="windows_legacy"', '-C', 'link-arg=-lshell32', '-C', 'link-arg=-lole32']

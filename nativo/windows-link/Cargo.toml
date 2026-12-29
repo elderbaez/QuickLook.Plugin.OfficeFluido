@@ -1,0 +1,6 @@
+[package]
+name = "windows-link"
+description = "Sustituto local: enlaza con las bibliotecas de MinGW que trae Rust, sin dlltool ni as."
+version = "0.101.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"

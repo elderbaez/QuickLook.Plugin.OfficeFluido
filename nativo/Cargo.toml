@@ -1,0 +1,27 @@
+[package]
+name = "office-quicklook"
+description = "F-Office (maquetar) y Cota PDF (pintar) como DLL para el complemento de QuickLook."
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[lib]
+name = "office_quicklook"
+crate-type = ["cdylib"]
+
+[dependencies]
+f-office = "=0.13.2"
+motor = { git = "https://github.com/robexe7/cotapdf", rev = "965179d74ab98871864289fdde3dfa1af5cf00d9" }
+office2pdf = { version = "=0.12.1", default-features = false }
+rayon = "1"
+
+[patch.crates-io]
+windows-link = { path = "windows-link" }
+windows-link-02 = { package = "windows-link", path = "windows-link-02" }
+
+# panic = "unwind" (el de siempre) es imprescindible: un fallo del motor se
+# captura aquí y no debe tumbar QuickLook.
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

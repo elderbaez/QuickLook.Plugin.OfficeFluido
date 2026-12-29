@@ -1,0 +1,8 @@
+salida/
+target/
+*.log
+*.pdb
+/motores/
+/pruebas/docs/
+/pruebas/resultado/
+__pycache__/
